@@ -1,0 +1,83 @@
+<form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+  <h2>Registrar Pokémon de {{ entrenador.nombre }}</h2>
+
+  <div class="principal">
+    <app-sprite-pokemon class="imagen" [pokemon]="vistaPrevia()" />
+
+    <div class="campos">
+      <div class="ancho">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" formControlName="nombre" list="conocidos" autocomplete="off" aria-describedby="ayuda-nombre error-nombre" />
+        <datalist id="conocidos">
+          @for (pokemon of catalogo; track pokemon.id) {
+            <option [value]="pokemon.nombre"></option>
+          }
+        </datalist>
+        <p id="ayuda-nombre" class="ayuda">
+          {{
+            conocido
+              ? 'Ya está en la Pokédex: se usan su número, HP y tipos.'
+              : 'Elige uno de la lista o escribe uno nuevo.'
+          }}
+        </p>
+        <p id="error-nombre" class="error">{{ mensaje('nombre') }}</p>
+      </div>
+
+      <div>
+        <label for="nivel">Nivel</label>
+        <input id="nivel" type="number" formControlName="nivel" min="1" max="100" aria-describedby="error-nivel" />
+        <p id="error-nivel" class="error">{{ mensaje('nivel') }}</p>
+      </div>
+
+      <div>
+        <label for="hp">HP</label>
+        <input id="hp" type="number" formControlName="hp" min="1" max="255" aria-describedby="error-hp" />
+        <p id="error-hp" class="error">{{ mensaje('hp') }}</p>
+      </div>
+
+      <div>
+        <label for="numero">N.° de Pokédex (opcional)</label>
+        <input id="numero" type="number" formControlName="numeroPokedex" min="1" max="1025" aria-describedby="error-numero" />
+        <p id="error-numero" class="error">{{ mensaje('numeroPokedex') }}</p>
+      </div>
+
+      <div>
+        <label for="fecha">Fecha de captura (opcional)</label>
+        <input id="fecha" type="date" formControlName="fechaCaptura" [max]="hoy" aria-describedby="error-fecha" />
+        <p id="error-fecha" class="error">{{ mensaje('fechaCaptura') }}</p>
+      </div>
+    </div>
+  </div>
+
+  <fieldset [disabled]="conocido" aria-describedby="error-tipos">
+    <legend>Tipos</legend>
+    <div class="tipos">
+      @for (tipo of tipos; track tipo.id) {
+        <label class="tipo">
+          <input
+            type="checkbox"
+            [checked]="formulario.controls.tipoIds.value.includes(tipo.id)"
+            (change)="alternarTipo(tipo.id)"
+          />
+          <app-etiqueta-tipo [nombre]="tipo.nombre" />
+        </label>
+      }
+    </div>
+    <p id="error-tipos" class="error">{{ mensaje('tipoIds') }}</p>
+  </fieldset>
+
+  @if (errores.length > 0) {
+    <div class="aviso-error" role="alert">
+      @for (error of errores; track error) {
+        <p>{{ error }}</p>
+      }
+    </div>
+  }
+
+  <div class="acciones">
+    <button type="submit" class="boton boton-principal" [disabled]="guardando">
+      {{ guardando ? 'Registrando...' : 'Registrar' }}
+    </button>
+    <button type="button" class="boton" (click)="cancelar.emit()">Cancelar</button>
+  </div>
+</form>

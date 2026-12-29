@@ -1,0 +1,166 @@
+:host {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  container-type: inline-size;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+  padding: 18px 20px;
+  background: var(--tarjeta);
+  border: 2px solid var(--tinta);
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.principal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.imagen {
+  width: 232px;
+  height: 232px;
+  border: 2px solid var(--tinta);
+}
+
+.campos {
+  display: grid;
+  flex: 1 1 260px;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  align-content: start;
+  gap: 10px 20px;
+}
+
+.ancho {
+  grid-column: 1 / -1;
+}
+
+label,
+legend {
+  display: block;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 22px;
+}
+
+.campos input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 22px;
+  color: var(--tinta);
+  background: var(--tarjeta-activa);
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+}
+
+.campos input:disabled {
+  background: var(--fondo);
+}
+
+.campos input.ng-invalid.ng-touched {
+  border-color: var(--rojo);
+}
+
+.ayuda,
+.error {
+  margin: 4px 0 0;
+}
+
+.ayuda {
+  color: var(--tinta-suave);
+}
+
+.error {
+  color: var(--rojo);
+}
+
+.error:empty {
+  display: none;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 4px 14px;
+}
+
+.tipo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.tipo input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--verde);
+}
+
+.tipo app-etiqueta-tipo {
+  flex: 1;
+}
+
+fieldset:disabled .tipo {
+  cursor: default;
+}
+
+fieldset:disabled .tipo:not(:has(:checked)) {
+  opacity: 0.45;
+}
+
+.aviso-error {
+  padding: 14px 20px;
+}
+
+.aviso-error p {
+  margin: 0;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.acciones .boton {
+  flex: 1 1 180px;
+  min-height: 52px;
+}
+
+@media (max-width: 900px) {
+  :host {
+    overflow: visible;
+  }
+
+  .tipo {
+    min-height: 44px;
+  }
+}

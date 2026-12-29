@@ -7,10 +7,18 @@ import { forkJoin } from 'rxjs';
 import { ConfirmarEliminarComponent } from '../../componentes/confirmar-eliminar/confirmar-eliminar.component';
 import { DetallePokemonComponent } from '../../componentes/detalle-pokemon/detalle-pokemon.component';
 import { FichaEntrenadorComponent } from '../../componentes/ficha-entrenador/ficha-entrenador.component';
+import { FormularioPokemonComponent } from '../../componentes/formulario-pokemon/formulario-pokemon.component';
 import { ListaPokemonComponent } from '../../componentes/lista-pokemon/lista-pokemon.component';
 import { TarjetaEntrenadorComponent } from '../../componentes/tarjeta-entrenador/tarjeta-entrenador.component';
-import { mensajeError } from '../../modelos/mensaje-error';
-import { Entrenador, Pokemon, ResumenEntrenador, Tipo } from '../../modelos/pokemon.modelo';
+import { crearCatalogo } from '../../modelos/catalogo';
+import { mensajeError, mensajesError } from '../../modelos/mensaje-error';
+import {
+  Entrenador,
+  NuevoPokemon,
+  Pokemon,
+  ResumenEntrenador,
+  Tipo
+} from '../../modelos/pokemon.modelo';
 import { PokemonServicio } from '../../servicios/pokemon.servicio';
 
 @Component({
@@ -20,6 +28,7 @@ import { PokemonServicio } from '../../servicios/pokemon.servicio';
     ConfirmarEliminarComponent,
     DetallePokemonComponent,
     FichaEntrenadorComponent,
+    FormularioPokemonComponent,
     ListaPokemonComponent,
     TarjetaEntrenadorComponent
   ],
@@ -45,6 +54,9 @@ export class EntrenadoresComponent implements OnInit {
   readonly guardando = signal(false);
   readonly aviso = signal('');
   readonly errorAccion = signal('');
+  readonly erroresRegistro = signal<string[]>([]);
+
+  readonly catalogo = computed(() => crearCatalogo(this.pokemones()));
 
   readonly resumenes = computed<ResumenEntrenador[]>(() =>
     this.entrenadores().map(entrenador => {
@@ -64,6 +76,8 @@ export class EntrenadoresComponent implements OnInit {
     const id = Number(this.parametros().get('pokemon'));
     return this.elegido()?.pokemones.find(pokemon => pokemon.id === id) ?? null;
   });
+
+  readonly registrando = computed(() => this.parametros().has('registrar'));
 
   ngOnInit(): void {
     this.cargar();
@@ -101,6 +115,27 @@ export class EntrenadoresComponent implements OnInit {
 
   verPokemon(pokemon: Pokemon): void {
     this.navegar({ entrenador: pokemon.entrenador.id, pokemon: pokemon.id });
+  }
+
+  verRegistro(entrenador: Entrenador): void {
+    this.navegar({ entrenador: entrenador.id, registrar: 1 });
+  }
+
+  registrar(nuevo: NuevoPokemon): void {
+    this.iniciarAccion();
+
+    this.pokemonServicio.registrar(nuevo).subscribe({
+      next: pokemon => {
+        this.pokemones.update(lista => [...lista, pokemon]);
+        this.guardando.set(false);
+        this.verPokemon(pokemon);
+        this.aviso.set(`${pokemon.nombre} quedó registrado.`);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.guardando.set(false);
+        this.erroresRegistro.set(mensajesError(error));
+      }
+    });
   }
 
   subirNivel(pokemon: Pokemon): void {
@@ -149,5 +184,6 @@ export class EntrenadoresComponent implements OnInit {
   private limpiarMensajes(): void {
     this.aviso.set('');
     this.errorAccion.set('');
+    this.erroresRegistro.set([]);
   }
 }

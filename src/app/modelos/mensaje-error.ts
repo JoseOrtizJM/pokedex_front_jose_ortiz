@@ -7,3 +7,9 @@ export function mensajeError(error: HttpErrorResponse): string {
   }
   return error.error?.mensaje ?? 'Ocurrió un error inesperado. Intenta de nuevo.';
 }
+
+// Un mensaje por cada campo inválido o, si no los hay, el mensaje general
+export function mensajesError(error: HttpErrorResponse): string[] {
+  const porCampo = Object.values<string>(error.error?.errores ?? {});
+  return porCampo.length > 0 ? porCampo : [mensajeError(error)];
+}

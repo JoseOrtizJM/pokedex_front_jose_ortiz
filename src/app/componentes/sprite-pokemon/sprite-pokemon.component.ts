@@ -10,7 +10,7 @@ import { urlSprite } from '../../modelos/sprite';
   styleUrl: './sprite-pokemon.component.css'
 })
 export class SpritePokemonComponent implements OnChanges {
-  @Input({ required: true }) pokemon!: Pokemon;
+  @Input({ required: true }) pokemon!: Pick<Pokemon, 'nombre' | 'numeroPokedex'>;
 
   readonly urlSprite = urlSprite;
 

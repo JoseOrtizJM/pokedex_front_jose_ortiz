@@ -1,11 +1,15 @@
 <div class="filtro">
   <span role="status">{{ filtrados.length }} de {{ pokemones.length }}</span>
-  <select aria-label="Filtrar por tipo" (change)="elegirTipo($event)">
-    <option value="">Todos los tipos</option>
-    @for (tipo of tipos; track tipo.id) {
-      <option [value]="tipo.nombre">{{ tipo.nombre }}</option>
-    }
-  </select>
+  <div class="acciones">
+    <!-- Botones que agrega la página, como registrar -->
+    <ng-content />
+    <select aria-label="Filtrar por tipo" (change)="elegirTipo($event)">
+      <option value="">Todos los tipos</option>
+      @for (tipo of tipos; track tipo.id) {
+        <option [value]="tipo.nombre">{{ tipo.nombre }}</option>
+      }
+    </select>
+  </div>
 </div>
 
 @if (pokemones.length === 0) {

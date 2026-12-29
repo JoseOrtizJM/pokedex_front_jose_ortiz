@@ -21,6 +21,17 @@ export interface Pokemon {
   tipos: Tipo[];
 }
 
+// Datos que se mandan al registrar
+export interface NuevoPokemon {
+  nombre: string;
+  tipoIds: number[];
+  nivel: number;
+  hp: number;
+  fechaCaptura: string | null;
+  numeroPokedex: number | null;
+  entrenadorId: number;
+}
+
 export interface ResumenEntrenador {
   entrenador: Entrenador;
   pokemones: Pokemon[];

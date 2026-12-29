@@ -6,20 +6,40 @@
     <button type="button" class="boton boton-principal" (click)="cargar()">Reintentar</button>
   </div>
 } @else if (elegido()) {
-  <main class="dividido" [class.con-detalle]="pokemonElegido()">
+  <p class="aviso" role="status">{{ aviso() }}</p>
+
+  <main class="dividido" [class.con-detalle]="pokemonElegido() || registrando()">
     <app-ficha-entrenador [resumen]="elegido()!" (salir)="verEntrenadores()" />
 
     <div class="derecha">
-      <p class="aviso" role="status">{{ aviso() }}</p>
-
       <app-lista-pokemon
-        [class.oculta]="pokemonElegido()"
+        [class.oculta]="pokemonElegido() || registrando()"
         [pokemones]="elegido()!.pokemones"
         [tipos]="tipos()"
         [elegidoId]="pokemonElegido()?.id ?? null"
         [mostrarNivel]="true"
         (elegir)="verPokemon($event)"
-      />
+      >
+        <button
+          type="button"
+          class="boton boton-principal"
+          (click)="verRegistro(elegido()!.entrenador)"
+        >
+          Registrar Pokémon
+        </button>
+      </app-lista-pokemon>
+
+      @if (registrando()) {
+        <app-formulario-pokemon
+          [entrenador]="elegido()!.entrenador"
+          [tipos]="tipos()"
+          [catalogo]="catalogo()"
+          [guardando]="guardando()"
+          [errores]="erroresRegistro()"
+          (guardar)="registrar($event)"
+          (cancelar)="verEntrenador(elegido()!.entrenador)"
+        />
+      }
 
       @if (pokemonElegido(); as pokemon) {
         <app-detalle-pokemon

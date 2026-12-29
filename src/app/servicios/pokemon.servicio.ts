@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { Entrenador, Pokemon, Tipo } from '../modelos/pokemon.modelo';
+import { Entrenador, NuevoPokemon, Pokemon, Tipo } from '../modelos/pokemon.modelo';
 
 @Injectable({ providedIn: 'root' })
 export class PokemonServicio {
@@ -15,6 +15,10 @@ export class PokemonServicio {
 
   listarEntrenadores(): Observable<Entrenador[]> {
     return this.http.get<Entrenador[]>(`${this.url}/entrenadores`);
+  }
+
+  registrar(pokemon: NuevoPokemon): Observable<Pokemon> {
+    return this.http.post<Pokemon>(`${this.url}/pokemon`, pokemon);
   }
 
   editarNivel(id: number, nivel: number): Observable<Pokemon> {
