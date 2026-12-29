@@ -9,6 +9,10 @@
       <button type="button" (click)="cargar()">Reintentar</button>
     </div>
   } @else {
-    <p>{{ pokemones().length }} Pokémon encontrados</p>
+    <ul>
+      @for (pokemon of pokemones(); track pokemon.id) {
+        <li><app-tarjeta-pokemon [pokemon]="pokemon" /></li>
+      }
+    </ul>
   }
 </main>

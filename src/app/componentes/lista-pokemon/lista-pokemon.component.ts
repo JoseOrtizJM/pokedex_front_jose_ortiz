@@ -2,10 +2,12 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 
 import { Pokemon } from '../../modelos/pokemon.modelo';
 import { PokemonServicio } from '../../servicios/pokemon.servicio';
+import { TarjetaPokemonComponent } from '../tarjeta-pokemon/tarjeta-pokemon.component';
 
 @Component({
   selector: 'app-lista-pokemon',
   standalone: true,
+  imports: [TarjetaPokemonComponent],
   templateUrl: './lista-pokemon.component.html',
   styleUrl: './lista-pokemon.component.css'
 })

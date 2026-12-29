@@ -1,0 +1,54 @@
+article {
+  height: 100%;
+  background: var(--tarjeta);
+  border: 2px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+
+.imagen {
+  display: grid;
+  place-items: center;
+  height: 192px;
+  color: var(--tinta-suave);
+  background: var(--imagen);
+}
+
+/* Mantiene los pixeles nítidos al agrandar el sprite */
+img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.datos {
+  padding: 8px 10px 10px;
+}
+
+.linea {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  line-height: 1;
+}
+
+.numero {
+  color: var(--tinta-suave);
+}
+
+h2 {
+  margin: 5px 0;
+  font-family: var(--titulo);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tipos app-etiqueta-tipo {
+  flex: 0 1 calc(50% - 3px);
+}

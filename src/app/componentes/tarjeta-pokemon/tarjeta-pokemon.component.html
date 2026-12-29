@@ -1,0 +1,29 @@
+<article>
+  <div class="imagen">
+    @if (pokemon.numeroPokedex && !spriteFallido) {
+      <img
+        [src]="urlSprite(pokemon.numeroPokedex)"
+        [alt]="pokemon.nombre"
+        width="192"
+        height="192"
+        loading="lazy"
+        (error)="spriteFallido = true"
+      />
+    } @else {
+      <span>Sin imagen</span>
+    }
+  </div>
+
+  <div class="datos">
+    <p class="linea">
+      <span class="numero">N.° {{ numero }}</span>
+      <span>Nv. {{ pokemon.nivel }}</span>
+    </p>
+    <h2>{{ pokemon.nombre }}</h2>
+    <div class="tipos">
+      @for (tipo of pokemon.tipos; track tipo.id) {
+        <app-etiqueta-tipo [nombre]="tipo.nombre" />
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,13 @@
+span {
+  display: block;
+  padding: 2px 8px 3px;
+  font-size: 19px;
+  line-height: 1.15;
+  text-align: center;
+  color: #212121;
+}
+
+.claro {
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #2b2b2b;
+}

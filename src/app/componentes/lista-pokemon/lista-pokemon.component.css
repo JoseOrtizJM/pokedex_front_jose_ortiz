@@ -12,6 +12,15 @@ h1 {
   line-height: 1;
 }
 
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .aviso {
   padding: 20px;
   background: var(--tarjeta);
