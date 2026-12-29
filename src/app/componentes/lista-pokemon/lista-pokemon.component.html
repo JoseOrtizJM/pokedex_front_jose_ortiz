@@ -1,24 +1,47 @@
 <div class="filtro">
-  <span role="status">{{ filtrados.length }} de {{ pokemones.length }}</span>
+  <span role="status">{{ visibles.length }} de {{ pokemones.length }}</span>
+
   <div class="acciones">
     <!-- Botones que agrega la página, como registrar -->
     <ng-content />
+
+    <input
+      type="search"
+      placeholder="Buscar por nombre"
+      aria-label="Buscar por nombre"
+      (input)="buscar($event)"
+    />
+
     <select aria-label="Filtrar por tipo" (change)="elegirTipo($event)">
       <option value="">Todos los tipos</option>
       @for (tipo of tipos; track tipo.id) {
         <option [value]="tipo.nombre">{{ tipo.nombre }}</option>
       }
     </select>
+
+    @if (mostrarNivel) {
+      <select aria-label="Ordenar por nivel" (change)="ordenar($event)">
+        <option value="registro">Sin ordenar</option>
+        <option value="mayor">Mayor nivel</option>
+        <option value="menor">Menor nivel</option>
+      </select>
+    }
   </div>
 </div>
 
 @if (pokemones.length === 0) {
   <p class="vacio">Todavía no hay Pokémon registrados.</p>
-} @else if (filtrados.length === 0) {
-  <p class="vacio">No hay Pokémon de tipo {{ tipoElegido }}.</p>
+} @else if (visibles.length === 0) {
+  <p class="vacio">
+    @if (busqueda.trim()) {
+      Ningún Pokémon coincide con la búsqueda.
+    } @else {
+      No hay Pokémon de tipo {{ tipoElegido }}.
+    }
+  </p>
 } @else {
   <ul [class.compacta]="compacta">
-    @for (pokemon of filtrados; track pokemon.id) {
+    @for (pokemon of visibles; track pokemon.id) {
       <li [attr.data-id]="pokemon.id">
         <app-tarjeta-pokemon
           [pokemon]="pokemon"

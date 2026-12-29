@@ -20,6 +20,7 @@
   gap: 12px;
 }
 
+input,
 select {
   height: 44px;
   padding: 0 12px;
@@ -45,6 +46,10 @@ ul {
   scrollbar-color: var(--tinta-suave) transparent;
 }
 
+input {
+  width: 210px;
+}
+
 .compacta {
   grid-template-columns: repeat(auto-fill, minmax(166px, 1fr));
 }
@@ -56,5 +61,23 @@ li {
 @media (max-width: 900px) {
   ul {
     overflow: visible;
+  }
+
+  .filtro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .acciones {
+    width: 100%;
+  }
+
+  .acciones > * {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+
+  .acciones > input {
+    flex-basis: 100%;
   }
 }
