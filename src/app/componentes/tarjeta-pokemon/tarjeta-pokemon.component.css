@@ -15,12 +15,8 @@ article:hover {
   outline: 3px solid var(--verde);
 }
 
-.imagen {
-  height: 192px;
-}
-
 .compacta .imagen {
-  height: 96px;
+  --tamano-sprite: 96px;
 }
 
 .datos {

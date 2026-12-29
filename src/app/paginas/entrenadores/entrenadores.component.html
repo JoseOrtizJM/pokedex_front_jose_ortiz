@@ -1,0 +1,78 @@
+@if (cargando()) {
+  <p role="status">Cargando entrenadores...</p>
+} @else if (errorCarga()) {
+  <div class="aviso-error" role="alert">
+    <p>{{ errorCarga() }}</p>
+    <button type="button" class="boton boton-principal" (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (elegido()) {
+  <main class="dividido" [class.con-detalle]="pokemonElegido()">
+    <app-ficha-entrenador [resumen]="elegido()!" (salir)="verEntrenadores()" />
+
+    <div class="derecha">
+      <p class="aviso" role="status">{{ aviso() }}</p>
+
+      <app-lista-pokemon
+        [class.oculta]="pokemonElegido()"
+        [pokemones]="elegido()!.pokemones"
+        [tipos]="tipos()"
+        [elegidoId]="pokemonElegido()?.id ?? null"
+        [mostrarNivel]="true"
+        (elegir)="verPokemon($event)"
+      />
+
+      @if (pokemonElegido(); as pokemon) {
+        <app-detalle-pokemon
+          [pokemon]="pokemon"
+          [mostrarCaptura]="true"
+          [textoCerrar]="'Volver a los Pokémon de ' + pokemon.entrenador.nombre"
+          (cerrar)="verEntrenador(pokemon.entrenador)"
+        >
+          @if (errorAccion()) {
+            <p class="aviso-error" role="alert">{{ errorAccion() }}</p>
+          }
+          <div class="acciones">
+            <button
+              type="button"
+              class="boton boton-principal"
+              [disabled]="guardando() || pokemon.nivel >= nivelMaximo"
+              (click)="subirNivel(pokemon)"
+            >
+              {{ pokemon.nivel >= nivelMaximo ? 'Nivel máximo' : 'Subir de nivel' }}
+            </button>
+            <button
+              type="button"
+              class="boton boton-peligro"
+              [disabled]="guardando()"
+              (click)="porEliminar.set(pokemon)"
+            >
+              Eliminar
+            </button>
+          </div>
+        </app-detalle-pokemon>
+      }
+    </div>
+  </main>
+
+  @if (porEliminar(); as pokemon) {
+    <app-confirmar-eliminar
+      [nombre]="pokemon.nombre"
+      (confirmar)="eliminar(pokemon)"
+      (cancelar)="porEliminar.set(null)"
+    />
+  }
+} @else {
+  <main class="todos">
+    @if (resumenes().length === 0) {
+      <p class="vacio">Todavía no hay entrenadores registrados.</p>
+    } @else {
+      <ul>
+        @for (resumen of resumenes(); track resumen.entrenador.id) {
+          <li>
+            <app-tarjeta-entrenador [resumen]="resumen" (elegir)="verEntrenador(resumen.entrenador)" />
+          </li>
+        }
+      </ul>
+    }
+  </main>
+}

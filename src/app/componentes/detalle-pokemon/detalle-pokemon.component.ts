@@ -17,6 +17,9 @@ const HP_MAXIMO = 255;
 })
 export class DetallePokemonComponent {
   @Input({ required: true }) pokemon!: Pokemon;
+  // Nivel y fecha son de cada captura: el catálogo no los muestra
+  @Input() mostrarCaptura = false;
+  @Input() textoCerrar = 'Cerrar';
   @Output() cerrar = new EventEmitter<void>();
 
   get anchoHp(): number {

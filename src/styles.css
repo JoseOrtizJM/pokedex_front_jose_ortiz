@@ -33,22 +33,181 @@ body {
   outline-offset: 2px;
 }
 
-/* Animación al abrir y cerrar el detalle (la usa TransicionServicio) */
+/* Cada página llena el espacio debajo de las pestañas */
+main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+  min-height: 0;
+  padding: 20px 24px;
+}
+
+app-pokedex,
+app-entrenadores {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+app-pokedex > p,
+app-entrenadores > p,
+app-pokedex > .aviso-error,
+app-entrenadores > .aviso-error {
+  margin: 24px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  text-decoration: none;
+  color: var(--tinta);
+  background: var(--fondo);
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--tarjeta-activa);
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.boton-principal,
+.boton-principal:hover:not(:disabled) {
+  color: #f4f5f6;
+  background: var(--tinta);
+}
+
+.boton-peligro {
+  color: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.boton-peligro-lleno,
+.boton-peligro-lleno:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.vacio {
+  margin: 0;
+  padding: 48px 20px;
+  font-size: 24px;
+  text-align: center;
+  background: var(--tarjeta);
+  border: 2px solid var(--tinta);
+}
+
+.aviso-error {
+  padding: 20px;
+  background: var(--tarjeta);
+  border: 2px solid var(--rojo);
+}
+
+.aviso-error p {
+  margin: 0 0 14px;
+}
+
+/* En pantallas angostas las partes se apilan y se desplaza la página */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    overflow-y: auto;
+  }
+}
+
+/*
+  Animación al dividir la pantalla (el router la activa en cada navegación).
+  Cada parte se anima dentro de su propio espacio, para que no se encimen:
+  lo anterior desaparece y después entra lo nuevo.
+*/
 ::view-transition-group(*) {
-  animation-duration: 350ms;
+  animation-duration: 250ms;
+}
+
+::view-transition-image-pair(*) {
+  overflow: clip;
+}
+
+::view-transition-old(*) {
+  animation: 80ms linear both desaparecer;
+}
+
+::view-transition-new(*) {
+  animation: 170ms linear 80ms both aparecer;
+}
+
+/* El encabezado y el entrenador ya elegido no cambian: no se animan */
+::view-transition-old(root),
+::view-transition-old(entrenador) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-new(entrenador) {
+  animation: none;
+}
+
+::view-transition-old(lista),
+::view-transition-new(lista) {
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
 }
 
 ::view-transition-new(detalle):only-child {
-  animation: entrar 350ms ease-out;
+  animation: 250ms ease-out both entrar-derecha;
+}
+
+::view-transition-new(entrenador):only-child {
+  animation: 250ms ease-out both entrar-izquierda;
 }
 
 ::view-transition-old(detalle):only-child {
-  animation: entrar 200ms ease-in reverse;
+  display: none;
 }
 
-@keyframes entrar {
+@keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateX(60px);
+  }
+}
+
+@keyframes desaparecer {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes entrar-derecha {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes entrar-izquierda {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

@@ -1,0 +1,20 @@
+@media (min-width: 901px) {
+  .dividido {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+app-lista-pokemon {
+  view-transition-name: lista;
+}
+
+app-detalle-pokemon {
+  view-transition-name: detalle;
+}
+
+/* En pantallas angostas no caben los dos: se ve solo el detalle */
+@media (max-width: 900px) {
+  .dividido app-lista-pokemon {
+    display: none;
+  }
+}

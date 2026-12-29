@@ -1,10 +1,12 @@
 <article [class.compacta]="compacta" [class.elegida]="elegida">
-  <app-sprite-pokemon class="imagen" [pokemon]="pokemon" [tamano]="compacta ? 96 : 192" />
+  <app-sprite-pokemon class="imagen" [pokemon]="pokemon" />
 
   <div class="datos">
     <p class="linea">
       <span class="numero">N.° {{ pokemon.numeroPokedex | numeroPokedex }}</span>
-      <span>Nv. {{ pokemon.nivel }}</span>
+      @if (mostrarNivel) {
+        <span>Nv. {{ pokemon.nivel }}</span>
+      }
     </p>
     <h2>
       <button type="button" [attr.aria-pressed]="elegida" (click)="elegir.emit(pokemon)">

@@ -1,12 +1,29 @@
-section {
-  padding: 24px;
-  background: var(--tarjeta);
-  border: 2px solid var(--tinta);
-  box-shadow: 4px 4px 0 var(--sombra);
+/* Ocupa todo el espacio disponible; si no cabe, se desplaza por dentro */
+:host {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  container-type: inline-size;
 }
 
-.principal {
-  position: relative;
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100%;
+  padding: 18px 20px;
+  font-size: 24px;
+  background: var(--tarjeta);
+  border: 2px solid var(--tinta);
+}
+
+section > .boton {
+  align-self: flex-start;
+  font-size: 20px;
+}
+
+.resumen {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
@@ -18,23 +35,21 @@ section {
   border: 2px solid var(--tinta);
 }
 
-.resumen {
-  flex: 1 1 200px;
+.nombre {
+  flex: 1 1 220px;
   min-width: 0;
 }
 
-.resumen p {
+.nombre p {
   margin: 0;
 }
 
 .numero {
-  padding-right: 56px;
-  font-size: 26px;
   color: var(--tinta-suave);
 }
 
 h2 {
-  margin: 18px 0 14px;
+  margin: 10px 0 14px;
   font-family: var(--titulo);
   font-size: 56px;
   font-weight: 400;
@@ -54,24 +69,9 @@ app-etiqueta-tipo {
   min-width: 92px;
 }
 
-.resumen .nivel {
-  margin-top: 16px;
-  font-size: 30px;
-}
-
-.cerrar {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--tinta);
-  background: var(--tarjeta);
-  border: 2px solid var(--tinta);
-  cursor: pointer;
+.nombre .nivel {
+  margin: 16px 0 12px;
+  font-size: 32px;
 }
 
 .hp,
@@ -81,18 +81,13 @@ app-etiqueta-tipo {
   gap: 12px;
 }
 
-.hp {
-  margin: 26px 0;
-  font-size: 24px;
-}
-
 .riel {
   flex: 1;
   padding-right: 48px;
 }
 
 .barra {
-  height: 18px;
+  height: 20px;
   background: repeating-linear-gradient(90deg, #35a45a 0 10px, #2b8a4a 10px 12px);
 }
 
@@ -102,34 +97,38 @@ app-etiqueta-tipo {
   font-weight: 400;
 }
 
-dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 48px;
-  margin: 0;
-}
-
-dt {
-  color: var(--tinta-suave);
-}
-
-dd {
-  margin: 4px 0 0;
-  font-size: 26px;
-}
-
 h3 {
-  margin: 26px 0 12px;
+  margin: 0 0 8px;
   font-family: var(--titulo);
-  font-size: 27px;
+  font-size: 30px;
   font-weight: 400;
 }
 
 .debilidad + .debilidad {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .de {
-  width: 88px;
+  width: 104px;
   color: var(--tinta-suave);
+}
+
+/* Con más espacio, el sprite crece de 192 a 288 px */
+@container (min-width: 600px) {
+  .imagen {
+    --tamano-sprite: 288px;
+
+    width: 292px;
+    height: 292px;
+  }
+
+  h2 {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 900px) {
+  :host {
+    overflow: visible;
+  }
 }

@@ -14,6 +14,7 @@ import { SpritePokemonComponent } from '../sprite-pokemon/sprite-pokemon.compone
 })
 export class TarjetaPokemonComponent {
   @Input({ required: true }) pokemon!: Pokemon;
+  @Input() mostrarNivel = false;
   @Input() compacta = false;
   @Input() elegida = false;
   @Output() elegir = new EventEmitter<Pokemon>();

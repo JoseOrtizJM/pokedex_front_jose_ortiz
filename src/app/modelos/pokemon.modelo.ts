@@ -1,6 +1,7 @@
 export interface Entrenador {
   id: number;
   nombre: string;
+  sprite: string | null;
 }
 
 export interface Tipo {
@@ -18,4 +19,11 @@ export interface Pokemon {
   numeroPokedex: number | null;
   entrenador: Entrenador;
   tipos: Tipo[];
+}
+
+export interface ResumenEntrenador {
+  entrenador: Entrenador;
+  pokemones: Pokemon[];
+  total: number;
+  masFuerte: Pokemon | null;
 }

@@ -2,8 +2,7 @@
   <img
     [src]="urlSprite(pokemon.numeroPokedex)"
     [alt]="pokemon.nombre"
-    [width]="tamano"
-    [height]="tamano"
+    loading="lazy"
     (error)="fallido = true"
   />
 } @else {

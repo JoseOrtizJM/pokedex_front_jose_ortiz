@@ -1,1 +1,16 @@
+<header>
+  <p>Pokédex</p>
+  <nav aria-label="Secciones">
+    <a
+      routerLink="/"
+      routerLinkActive="activa"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }"
+    >
+      Pokémon
+    </a>
+    <a routerLink="/entrenadores" routerLinkActive="activa" ariaCurrentWhenActive="page">Entrenadores</a>
+  </nav>
+</header>
+
 <router-outlet />

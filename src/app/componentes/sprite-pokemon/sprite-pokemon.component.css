@@ -1,12 +1,16 @@
 :host {
   display: grid;
   place-items: center;
+  min-width: var(--tamano-sprite, 192px);
+  min-height: var(--tamano-sprite, 192px);
   color: var(--tinta-suave);
   background: var(--imagen);
 }
 
-/* Mantiene los pixeles nítidos al agrandar el sprite */
+/* El original mide 96 px: usar múltiplos (96, 192, 288) mantiene los pixeles parejos */
 img {
   display: block;
+  width: var(--tamano-sprite, 192px);
+  height: var(--tamano-sprite, 192px);
   image-rendering: pixelated;
 }

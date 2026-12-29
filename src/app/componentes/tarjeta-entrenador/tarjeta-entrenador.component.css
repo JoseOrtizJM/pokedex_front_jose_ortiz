@@ -1,0 +1,84 @@
+article {
+  position: relative;
+  display: flex;
+  height: 100%;
+  background: var(--tarjeta);
+  border: 2px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+
+article:hover {
+  background: var(--tarjeta-activa);
+}
+
+app-sprite-entrenador {
+  flex: 0 0 220px;
+}
+
+.datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  font-size: 23px;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-family: var(--titulo);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0;
+}
+
+.fuerte {
+  margin-top: auto;
+}
+
+.fuerte span {
+  display: block;
+  font-size: 20px;
+  color: var(--tinta-suave);
+}
+
+button {
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Extiende el botón para que toda la tarjeta reciba el clic */
+button::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+button:focus-visible {
+  outline: none;
+}
+
+button:focus-visible::after {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  app-sprite-entrenador {
+    flex-basis: 140px;
+  }
+
+  h2 {
+    font-size: 40px;
+  }
+}

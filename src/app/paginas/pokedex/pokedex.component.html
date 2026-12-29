@@ -1,0 +1,22 @@
+@if (cargando()) {
+  <p role="status">Cargando Pokémon...</p>
+} @else if (error()) {
+  <div class="aviso-error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="boton boton-principal" (click)="cargar()">Reintentar</button>
+  </div>
+} @else {
+  <main [class.dividido]="elegido()">
+    <app-lista-pokemon
+      [pokemones]="catalogo()"
+      [tipos]="tipos()"
+      [elegidoId]="elegido()?.id ?? null"
+      [compacta]="elegido() !== null"
+      (elegir)="verDetalle($event)"
+    />
+
+    @if (elegido(); as pokemon) {
+      <app-detalle-pokemon [pokemon]="pokemon" (cerrar)="verDetalle(null)" />
+    }
+  </main>
+}

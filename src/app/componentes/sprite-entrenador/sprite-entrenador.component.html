@@ -1,0 +1,7 @@
+@if (entrenador.sprite && !fallido) {
+  <div [class.cara]="cara">
+    <img [src]="urlSprite(entrenador.sprite)" [alt]="entrenador.nombre" (error)="fallido = true" />
+  </div>
+} @else {
+  <span aria-hidden="true">{{ entrenador.nombre.charAt(0) }}</span>
+}

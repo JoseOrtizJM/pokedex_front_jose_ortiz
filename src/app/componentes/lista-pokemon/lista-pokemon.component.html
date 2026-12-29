@@ -1,54 +1,29 @@
-<main>
-  <header>
-    <h1>Pokédex</h1>
-
-    @if (!cargando() && !error()) {
-      <div class="filtro">
-        <span role="status">{{ filtrados().length }} de {{ pokemones().length }}</span>
-        <select aria-label="Filtrar por tipo" (change)="elegirTipo($event)">
-          <option value="">Todos los tipos</option>
-          @for (tipo of tipos(); track tipo.id) {
-            <option [value]="tipo.nombre" [selected]="tipo.nombre === tipoElegido()">
-              {{ tipo.nombre }}
-            </option>
-          }
-        </select>
-      </div>
+<div class="filtro">
+  <span role="status">{{ filtrados.length }} de {{ pokemones.length }}</span>
+  <select aria-label="Filtrar por tipo" (change)="elegirTipo($event)">
+    <option value="">Todos los tipos</option>
+    @for (tipo of tipos; track tipo.id) {
+      <option [value]="tipo.nombre">{{ tipo.nombre }}</option>
     }
-  </header>
+  </select>
+</div>
 
-  @if (cargando()) {
-    <p role="status">Cargando Pokémon...</p>
-  } @else if (error()) {
-    <div class="aviso" role="alert">
-      <p>{{ error() }}</p>
-      <button type="button" (click)="cargar()">Reintentar</button>
-    </div>
-  } @else if (pokemones().length === 0) {
-    <p class="vacio">Todavía no hay Pokémon registrados.</p>
-  } @else if (filtrados().length === 0) {
-    <p class="vacio">No hay Pokémon de tipo {{ tipoElegido() }}.</p>
-  } @else {
-    <div class="contenido" [class.dividido]="elegido()">
-      <ul>
-        @for (pokemon of filtrados(); track pokemon.id) {
-          <li
-            [id]="'pokemon-' + pokemon.id"
-            [style.view-transition-name]="'pokemon-' + pokemon.id"
-          >
-            <app-tarjeta-pokemon
-              [pokemon]="pokemon"
-              [compacta]="elegido() !== null"
-              [elegida]="elegido()?.id === pokemon.id"
-              (elegir)="verDetalle($event)"
-            />
-          </li>
-        }
-      </ul>
-
-      @if (elegido(); as pokemon) {
-        <app-detalle-pokemon [pokemon]="pokemon" (cerrar)="cerrarDetalle()" />
-      }
-    </div>
-  }
-</main>
+@if (pokemones.length === 0) {
+  <p class="vacio">Todavía no hay Pokémon registrados.</p>
+} @else if (filtrados.length === 0) {
+  <p class="vacio">No hay Pokémon de tipo {{ tipoElegido }}.</p>
+} @else {
+  <ul [class.compacta]="compacta">
+    @for (pokemon of filtrados; track pokemon.id) {
+      <li [attr.data-id]="pokemon.id">
+        <app-tarjeta-pokemon
+          [pokemon]="pokemon"
+          [compacta]="compacta"
+          [mostrarNivel]="mostrarNivel"
+          [elegida]="pokemon.id === elegidoId"
+          (elegir)="elegir.emit($event)"
+        />
+      </li>
+    }
+  </ul>
+}

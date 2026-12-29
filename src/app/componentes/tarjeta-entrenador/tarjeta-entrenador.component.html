@@ -1,0 +1,16 @@
+<article>
+  <app-sprite-entrenador [entrenador]="resumen.entrenador" [cara]="true" />
+
+  <div class="datos">
+    <h2>
+      <button type="button" (click)="elegir.emit()">{{ resumen.entrenador.nombre }}</button>
+    </h2>
+    <p>{{ resumen.total }} Pokémon</p>
+    @if (resumen.masFuerte; as pokemon) {
+      <p class="fuerte">
+        <span>Más fuerte</span>
+        {{ pokemon.nombre }}, Nv. {{ pokemon.nivel }}
+      </p>
+    }
+  </div>
+</article>

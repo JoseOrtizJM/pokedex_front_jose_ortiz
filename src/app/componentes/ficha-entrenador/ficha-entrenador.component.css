@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  overflow-y: auto;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 20px;
+  font-size: 24px;
+  background: var(--tarjeta);
+  border: 2px solid var(--tinta);
+}
+
+app-sprite-entrenador {
+  flex: 1 1 320px;
+  min-height: 320px;
+  margin: 16px 0;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-family: var(--titulo);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0;
+}
+
+.fuerte {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+app-sprite-pokemon {
+  --tamano-sprite: 96px;
+
+  flex-shrink: 0;
+}
+
+.fuerte span {
+  display: block;
+  font-size: 20px;
+  color: var(--tinta-suave);
+}
+
+@media (max-width: 900px) {
+  :host {
+    overflow: visible;
+  }
+}

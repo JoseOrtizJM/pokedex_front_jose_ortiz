@@ -1,0 +1,8 @@
+<dialog #dialogo aria-labelledby="titulo-eliminar" (close)="cancelar.emit()">
+  <h2 id="titulo-eliminar">¿Eliminar a {{ nombre }}?</h2>
+  <p>No se puede deshacer.</p>
+  <div>
+    <button type="button" class="boton" (click)="dialogo.close()">Cancelar</button>
+    <button type="button" class="boton boton-peligro-lleno" (click)="confirmar.emit()">Eliminar</button>
+  </div>
+</dialog>

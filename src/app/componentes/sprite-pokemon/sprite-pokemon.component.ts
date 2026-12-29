@@ -11,8 +11,6 @@ import { urlSprite } from '../../modelos/sprite';
 })
 export class SpritePokemonComponent implements OnChanges {
   @Input({ required: true }) pokemon!: Pokemon;
-  // El sprite original mide 96 px: usar 96, 192... mantiene los pixeles parejos
-  @Input() tamano = 192;
 
   readonly urlSprite = urlSprite;
 
