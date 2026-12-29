@@ -1,0 +1,14 @@
+<main>
+  <h1>Pokédex</h1>
+
+  @if (cargando()) {
+    <p role="status">Cargando Pokémon...</p>
+  } @else if (error()) {
+    <div class="aviso" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    <p>{{ pokemones().length }} Pokémon encontrados</p>
+  }
+</main>

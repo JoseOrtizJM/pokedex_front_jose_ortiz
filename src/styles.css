@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@fontsource/jersey-10/400.css';
+@import '@fontsource/vt323/400.css';
+
+:root {
+  --fondo: #d3d6da;
+  --tarjeta: #e9ebed;
+  --imagen: #bfc3c9;
+  --tinta: #23272e;
+  --tinta-suave: #454c57;
+  --sombra: #a6abb3;
+  --verde: #2f8f4e;
+  --rojo: #96281f;
+  --titulo: 'Jersey 10', sans-serif;
+  --texto: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
