@@ -1,5 +1,21 @@
 <main>
-  <h1>Pokédex</h1>
+  <header>
+    <h1>Pokédex</h1>
+
+    @if (!cargando() && !error()) {
+      <div class="filtro">
+        <span role="status">{{ filtrados().length }} de {{ pokemones().length }}</span>
+        <select aria-label="Filtrar por tipo" (change)="elegirTipo($event)">
+          <option value="">Todos los tipos</option>
+          @for (tipo of tipos(); track tipo.id) {
+            <option [value]="tipo.nombre" [selected]="tipo.nombre === tipoElegido()">
+              {{ tipo.nombre }}
+            </option>
+          }
+        </select>
+      </div>
+    }
+  </header>
 
   @if (cargando()) {
     <p role="status">Cargando Pokémon...</p>
@@ -8,9 +24,13 @@
       <p>{{ error() }}</p>
       <button type="button" (click)="cargar()">Reintentar</button>
     </div>
+  } @else if (pokemones().length === 0) {
+    <p class="vacio">Todavía no hay Pokémon registrados.</p>
+  } @else if (filtrados().length === 0) {
+    <p class="vacio">No hay Pokémon de tipo {{ tipoElegido() }}.</p>
   } @else {
     <ul>
-      @for (pokemon of pokemones(); track pokemon.id) {
+      @for (pokemon of filtrados(); track pokemon.id) {
         <li><app-tarjeta-pokemon [pokemon]="pokemon" /></li>
       }
     </ul>

@@ -1,6 +1,7 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { forkJoin } from 'rxjs';
 
-import { Pokemon } from '../../modelos/pokemon.modelo';
+import { Pokemon, Tipo } from '../../modelos/pokemon.modelo';
 import { PokemonServicio } from '../../servicios/pokemon.servicio';
 import { TarjetaPokemonComponent } from '../tarjeta-pokemon/tarjeta-pokemon.component';
 
@@ -15,8 +16,18 @@ export class ListaPokemonComponent implements OnInit {
   private readonly pokemonServicio = inject(PokemonServicio);
 
   readonly pokemones = signal<Pokemon[]>([]);
+  readonly tipos = signal<Tipo[]>([]);
+  readonly tipoElegido = signal('');
   readonly cargando = signal(true);
   readonly error = signal('');
+
+  // Se recalcula sola cuando cambia la lista o el tipo elegido
+  readonly filtrados = computed(() => {
+    const tipo = this.tipoElegido();
+    return tipo
+      ? this.pokemones().filter(pokemon => pokemon.tipos.some(t => t.nombre === tipo))
+      : this.pokemones();
+  });
 
   ngOnInit(): void {
     this.cargar();
@@ -26,9 +37,14 @@ export class ListaPokemonComponent implements OnInit {
     this.cargando.set(true);
     this.error.set('');
 
-    this.pokemonServicio.listar().subscribe({
-      next: pokemones => {
+    // Espera las dos respuestas antes de mostrar la página
+    forkJoin({
+      pokemones: this.pokemonServicio.listar(),
+      tipos: this.pokemonServicio.listarTipos()
+    }).subscribe({
+      next: ({ pokemones, tipos }) => {
         this.pokemones.set(pokemones);
+        this.tipos.set(tipos);
         this.cargando.set(false);
       },
       error: () => {
@@ -36,5 +52,9 @@ export class ListaPokemonComponent implements OnInit {
         this.cargando.set(false);
       }
     });
+  }
+
+  elegirTipo(evento: Event): void {
+    this.tipoElegido.set((evento.target as HTMLSelectElement).value);
   }
 }
