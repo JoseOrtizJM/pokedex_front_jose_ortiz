@@ -4,6 +4,7 @@
 :root {
   --fondo: #d3d6da;
   --tarjeta: #e9ebed;
+  --tarjeta-activa: #f1f2f4;
   --imagen: #bfc3c9;
   --tinta: #23272e;
   --tinta-suave: #454c57;
@@ -30,4 +31,24 @@ body {
 :focus-visible {
   outline: 3px solid var(--verde);
   outline-offset: 2px;
+}
+
+/* Animación al abrir y cerrar el detalle (la usa TransicionServicio) */
+::view-transition-group(*) {
+  animation-duration: 350ms;
+}
+
+::view-transition-new(detalle):only-child {
+  animation: entrar 350ms ease-out;
+}
+
+::view-transition-old(detalle):only-child {
+  animation: entrar 200ms ease-in reverse;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
 }

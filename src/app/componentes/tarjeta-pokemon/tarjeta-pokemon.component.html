@@ -1,25 +1,16 @@
-<article>
-  <div class="imagen">
-    @if (pokemon.numeroPokedex && !spriteFallido) {
-      <img
-        [src]="urlSprite(pokemon.numeroPokedex)"
-        [alt]="pokemon.nombre"
-        width="192"
-        height="192"
-        loading="lazy"
-        (error)="spriteFallido = true"
-      />
-    } @else {
-      <span>Sin imagen</span>
-    }
-  </div>
+<article [class.compacta]="compacta" [class.elegida]="elegida">
+  <app-sprite-pokemon class="imagen" [pokemon]="pokemon" [tamano]="compacta ? 96 : 192" />
 
   <div class="datos">
     <p class="linea">
-      <span class="numero">N.° {{ numero }}</span>
+      <span class="numero">N.° {{ pokemon.numeroPokedex | numeroPokedex }}</span>
       <span>Nv. {{ pokemon.nivel }}</span>
     </p>
-    <h2>{{ pokemon.nombre }}</h2>
+    <h2>
+      <button type="button" [attr.aria-pressed]="elegida" (click)="elegir.emit(pokemon)">
+        {{ pokemon.nombre }}
+      </button>
+    </h2>
     <div class="tipos">
       @for (tipo of pokemon.tipos; track tipo.id) {
         <app-etiqueta-tipo [nombre]="tipo.nombre" />

@@ -1,0 +1,11 @@
+@if (pokemon.numeroPokedex && !fallido) {
+  <img
+    [src]="urlSprite(pokemon.numeroPokedex)"
+    [alt]="pokemon.nombre"
+    [width]="tamano"
+    [height]="tamano"
+    (error)="fallido = true"
+  />
+} @else {
+  <span>Sin imagen</span>
+}

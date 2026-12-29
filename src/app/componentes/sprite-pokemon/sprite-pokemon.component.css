@@ -1,0 +1,12 @@
+:host {
+  display: grid;
+  place-items: center;
+  color: var(--tinta-suave);
+  background: var(--imagen);
+}
+
+/* Mantiene los pixeles nítidos al agrandar el sprite */
+img {
+  display: block;
+  image-rendering: pixelated;
+}

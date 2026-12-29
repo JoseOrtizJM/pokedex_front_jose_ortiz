@@ -56,6 +56,48 @@ ul {
   list-style: none;
 }
 
+.dividido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.dividido ul {
+  grid-template-columns: repeat(auto-fill, minmax(166px, 1fr));
+}
+
+li {
+  scroll-margin: 24px;
+}
+
+/* El detalle se queda fijo mientras se recorre la lista */
+app-detalle-pokemon {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  padding: 0 4px 4px 0;
+  overflow-y: auto;
+  view-transition-name: detalle;
+}
+
+/* En pantallas angostas no caben los dos: se ve solo el detalle */
+@media (max-width: 900px) {
+  .dividido {
+    display: block;
+  }
+
+  .dividido ul {
+    display: none;
+  }
+
+  app-detalle-pokemon {
+    display: block;
+    position: static;
+    max-height: none;
+  }
+}
+
 .aviso {
   padding: 20px;
   background: var(--tarjeta);

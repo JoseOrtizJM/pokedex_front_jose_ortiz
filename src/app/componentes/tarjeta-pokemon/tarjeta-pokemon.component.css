@@ -1,26 +1,34 @@
 article {
+  position: relative;
   height: 100%;
   background: var(--tarjeta);
   border: 2px solid var(--tinta);
   box-shadow: 4px 4px 0 var(--sombra);
 }
 
-.imagen {
-  display: grid;
-  place-items: center;
-  height: 192px;
-  color: var(--tinta-suave);
-  background: var(--imagen);
+article:hover {
+  background: var(--tarjeta-activa);
 }
 
-/* Mantiene los pixeles nítidos al agrandar el sprite */
-img {
-  display: block;
-  image-rendering: pixelated;
+.elegida {
+  border-color: var(--verde);
+  outline: 3px solid var(--verde);
+}
+
+.imagen {
+  height: 192px;
+}
+
+.compacta .imagen {
+  height: 96px;
 }
 
 .datos {
   padding: 8px 10px 10px;
+}
+
+.compacta .datos {
+  padding: 8px;
 }
 
 .linea {
@@ -28,6 +36,7 @@ img {
   justify-content: space-between;
   margin: 0;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .numero {
@@ -41,6 +50,36 @@ h2 {
   font-weight: 400;
   line-height: 1;
   overflow-wrap: anywhere;
+}
+
+.compacta h2 {
+  font-size: 27px;
+}
+
+button {
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Extiende el botón para que toda la tarjeta reciba el clic */
+button::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+button:focus-visible {
+  outline: none;
+}
+
+button:focus-visible::after {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
 }
 
 .tipos {
